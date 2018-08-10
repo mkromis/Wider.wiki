@@ -2,10 +2,10 @@
 
 ### What is this?
 
-Wide is a participatory IDE framework which uses WPF and Prism to build IDE-like applications (eg: Visual Studio 2012/2013, Eclipse etc.) 
+Wide is a participatory IDE framework which uses WPF and Prism to build IDE-like applications 
+(eg: Visual Studio 2012/2013, Eclipse etc.) 
 
-
-![Screenshot](https://raw.github.com/wiki/chandramouleswaran/Wide/Wide.png)
+![Screenshot](Wide.png)
 
 ### What does it do?
 
@@ -13,7 +13,7 @@ Wide allows you to build your application by creating PRISM modules which partic
 
 Wide comes with 2 shells - MetroWindow and Window. The screenshot above is a MetroWindow. The one given below is a regular window.
 
-![Screenshot](https://raw.github.com/wiki/chandramouleswaran/Wide/Wide-old.png)
+![Screenshot](Wide-old.png)
 
 Modules in this case are PRISM modules. (Note: You do NOT need to know PRISM to understand/use the framework). Check out the demo for more details.
 
