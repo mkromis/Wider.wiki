@@ -32,7 +32,7 @@ For full details, look at the demo program.
 - Wide also comes with a logger module as a separate assembly which you can use in you application. (Wide.Tools.Logger)
 
 ### Getting Started
- - [Orginization](Modules/Orginization.md) How the basic files are orginized.
+ - [Organization](Modules/Organization.md) How the basic files are orginized.
  - [HelloWorld Tutorial](Tutorials/HelloWorld.md) Basic windows and concept.
 
 ### Libraries used
