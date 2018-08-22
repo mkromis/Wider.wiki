@@ -7,12 +7,12 @@ From there we can dive into more complex situations.
 ## Objectives
 In this tutorial we will be making a clipboard viewer. This will take the selected formats from the clipboard and display it in a document window.
 
-## Prerequesites
-Prism Template Pack available from [PrismLibrary](http://prismlibrary.github.io/) or [VisualStudio Marketplace](https://marketplace.visualstudio.com/items?itemName=BrianLagunas.PrismTemplatePack)
+## Prerequisites
+Prism Template Pack available from [PrismLibrary](http://prismlibrary.github.io/) or [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=BrianLagunas.PrismTemplatePack)
 
 ## Process
 1. Create a new project using the Prism Template Pack.  
-![Add Project](FirstTutorialImages/01-AddNewProject.png)  
+![Project](FirstTutorialImages/01-AddNewProject.png)  
 
 1. Select the Autofac Container  
 ![Select Autofac](FirstTutorialImages/02-SelectContainer.png)  
@@ -21,13 +21,13 @@ Prism Template Pack available from [PrismLibrary](http://prismlibrary.github.io/
 
 1. Reference Wider.Core nuget or Wider.Core.Wpf project.
 
-1. The inital bootstrapper inherits from AutofacBootstrapper, this needs to be changed to WiderBootstrapper. 
+1. The initial bootstrapper inherits from AutofacBootstrapper, this needs to be changed to WiderBootstrapper. 
 
 1. Remove all methods within this bootstrapper.  
-   If you run the application now, you should get just a window with a status bar. This is kinda boring, so we need to add soemthing to it.
+   If you run the application now, you should get just a window with a status bar. This is kind of boring, so we need to add something to it.
 
 1. Create a workspace object that inherits from AbstractWorkspace.  
-   You will need to add a default contructor with IContainer and IEventAggregator.
+   You will need to add a default constructor with IContainer and IEventAggregator.
 
 1. Register type within bootstrapper, ie. `builder.RegisterType<Workspace>().As<IWorkspace>().SingleInstance();`  
 
@@ -50,7 +50,7 @@ Prism Template Pack available from [PrismLibrary](http://prismlibrary.github.io/
                 });  
 ```  
 14. The next thing is to create the visuals, this is in 3 parts.
-* View - Interit from `IContentView` 
+* View - Inheritfrom `IContentView` 
 * ViewModel - Inherit from `ContentViewModel`, this is an abstract class, must be inherited.
 * Model - Inherit from `ContentModel`, also an abstract class, must be inherited. This contains Properties for bindable view.  
 15. Crate a method to create the view and add to `Workspace.Documnets.Add(...);`, for example.
