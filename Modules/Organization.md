@@ -2,9 +2,9 @@
 
 - **Wider.Core** - The core module is required and loaded first when the framework is used 
  - **Overridable**
-      * Provides a default splash screen for your application - (check `Wide.Splash.SplashView.xaml`).
-      * Provides a default logger for your application - (check `Wide.Core.Services.NLogService.cs`).
-      * Provides a default workspace for your application - (check `Wide.Core.Workspace.cs`).
+      * Provides a default splash screen for your application - (check `Wide.Splash.SplashView`).
+      * Provides a default logger for your application - (check `Wide.Core.Services.NLogService`).
+      * Provides a default workspace for your application - (check `Wide.Core.AbstractWorkspace`).
  - **Interactable**
       * Provides StatusBar, ToolBar and Menu service for you application.
       * Provides settings manager for your application which can be interacted with.

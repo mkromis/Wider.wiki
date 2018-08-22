@@ -12,6 +12,69 @@ Prism Template Pack available from [PrismLibrary](http://prismlibrary.github.io/
 
 ## Process
 1. Create a new project using the Prism Template Pack.  
-![Add Project](FirstTutorialImages/01-AddNewProject.png)
+![Add Project](FirstTutorialImages/01-AddNewProject.png)  
+
 1. Select the Autofac Container  
-![Select Autofac](FirstTutorialImages/02-SelectContainer.png)
+![Select Autofac](FirstTutorialImages/02-SelectContainer.png)  
+
+1. Build to restore any nubet packages.
+
+1. Reference Wider.Core nuget or Wider.Core.Wpf project.
+
+1. The inital bootstrapper inherits from AutofacBootstrapper, this needs to be changed to WiderBootstrapper. 
+
+1. Remove all methods within this bootstrapper.  
+   If you run the application now, you should get just a window with a status bar. This is kinda boring, so we need to add soemthing to it.
+
+1. Create a workspace object that inherits from AbstractWorkspace.  
+   You will need to add a default contructor with IContainer and IEventAggregator.
+
+1. Register type within bootstrapper, ie. `builder.RegisterType<Workspace>().As<IWorkspace>().SingleInstance();`  
+
+1. Within the constructor setup command, menu, and toolbar.  
+   `ICommandManager` is used to register `ICommand`.  
+   `IMenuService` is used to register `MenuItemViewModel`  
+   `IToolbarService` is used for toolbar usage.  
+   All of this can be called from the constructor or from a module as needed.
+
+1. Create command with ICommandManager.RegisterCommand(...);
+1. Create menu items with IMenuService.Add(...);
+1. Optionally create toolbar with ToolbarService.Add(...);
+
+1. In this sample we create a menu from the clipboard data. First reset the menu id, and add all formats from the clipboard. When using the menu items with MenuItemViewModel, add a Command property to the menu. This can be called from the command manager, such as the following...  
+```  
+                item.Add(new MenuItemViewModel(name, ++index, null,
+                    commandManager.GetCommand("UpdateCommand"))
+                {
+                    CommandParameter = name
+                });  
+```  
+14. The next thing is to create the visuals, this is in 3 parts.
+* View - Interit from `IContentView` 
+* ViewModel - Inherit from `ContentViewModel`, this is an abstract class, must be inherited.
+* Model - Inherit from `ContentModel`, also an abstract class, must be inherited. This contains Properties for bindable view.  
+15. Crate a method to create the view and add to `Workspace.Documnets.Add(...);`, for example.
+```
+            CustomViewModel viewModel = container.Resolve<CustomViewModel>();
+            CustomView view = container.Resolve<CustomView>();
+            CustomModel model = container.Resolve<CustomModel>();
+
+            model.Content = data;
+            view.DataContext = model;
+
+            viewModel.Model = model;
+            viewModel.View = view;
+            viewModel.Title = format;
+``` 
+
+## Note on modules
+By default the models are loaded from the base folder. 
+
+* Referencing the modules will auto copy the assembly into base folder. See Wider-MD for alternate means.
+* Don't reference modules directly, this will instanceate the modules and bypass the Prism loading methods.
+
+## Final Notes.
+
+This should be enough to get started for projects. See sample within the Example folder. 
+* The Wider-MD is a markdown editor with load and save sample and toolbar interface.
+* The Wider-Clipboard is a general clipboard viewer, Used for this tutorial.
