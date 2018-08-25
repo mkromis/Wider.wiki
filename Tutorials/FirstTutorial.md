@@ -41,7 +41,8 @@ Prism Template Pack available from [PrismLibrary](http://prismlibrary.github.io/
 1. Create menu items with IMenuService.Add(...);
 1. Optionally create toolbar with ToolbarService.Add(...);
 
-1. In this sample we create a menu from the clipboard data. First reset the menu id, and add all formats from the clipboard. When using the menu items with MenuItemViewModel, add a Command property to the menu. This can be called from the command manager, such as the following...  
+1. In this sample we create a menu from the clipboard data. First reset the menu id, and add all formats from the clipboard. When using the menu items with MenuItemViewModel, 
+add a Command property to the menu. This can be called from the command manager, such as the following...  
 ```  
                 item.Add(new MenuItemViewModel(name, ++index, null,
                     commandManager.GetCommand("UpdateCommand"))
@@ -53,7 +54,7 @@ Prism Template Pack available from [PrismLibrary](http://prismlibrary.github.io/
 * View - Inheritfrom `IContentView` 
 * ViewModel - Inherit from `ContentViewModel`, this is an abstract class, must be inherited.
 * Model - Inherit from `ContentModel`, also an abstract class, must be inherited. This contains Properties for bindable view.  
-15. Crate a method to create the view and add to `Workspace.Documnets.Add(...);`, for example.
+15. Create a method to create the view and add to `Workspace.Documnets.Add(...);`, for example.
 ```
             CustomViewModel viewModel = container.Resolve<CustomViewModel>();
             CustomView view = container.Resolve<CustomView>();
@@ -67,11 +68,13 @@ Prism Template Pack available from [PrismLibrary](http://prismlibrary.github.io/
             viewModel.Title = format;
 ``` 
 
+16. To load modules you need override boostrapper method `protected override IModuleCatalog CreateModuleCatalog() => new DirectoryModuleCatalog() { ModulePath = "." };`
+
 ## Note on modules
 By default the models are loaded from the base folder. 
 
 * Referencing the modules will auto copy the assembly into base folder. See Wider-MD for alternate means.
-* Don't reference modules directly, this will instanceate the modules and bypass the Prism loading methods.
+* Don't reference modules directly, this will instanceate the modules and bypass the Prism loading methods, Container.Resolve seems to work though.
 
 ## Final Notes.
 
