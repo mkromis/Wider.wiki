@@ -1,4 +1,6 @@
 # Wider
+## Build Status
+[![Build Status](https://dev.azure.com/TorisanKitsune/Wider/_apis/build/status/TorisanKitsune.Wider)](https://dev.azure.com/TorisanKitsune/Wider/_build/latest?definitionId=1)
 
 ### History
 
