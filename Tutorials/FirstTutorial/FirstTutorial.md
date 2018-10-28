@@ -5,14 +5,18 @@ This tutorial will demonstrate the basic steps to get a first window.
 From there we can dive into more complex situations.
 
 ## Objectives
-In this tutorial we will be making a clipboard viewer. This will take the selected formats from the clipboard and display it in a document window.
+In this tutorial we will be making a simple viewer. This will take the selected formats from the clipboard and display it in a document window.
 
 ## Prerequisites
-Prism Template Pack available from [PrismLibrary](http://prismlibrary.github.io/) or [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=BrianLagunas.PrismTemplatePack)
+Prism Template Pack available from [PrismLibrary](http://prismlibrary.github.io/), 
+[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=BrianLagunas.PrismTemplatePack) 
+or from the `Tools`->`Extensions and Updates` from Visual Studio 2017. 
+At the time of this writing the current version is 2.1.1
+![PreReq](PreReqPrismModule.png)
 
 ## Process
 1. Create a new project using the Prism Template Pack.  
-![Project](FirstTutorialImages/01-AddNewProject.png)  
+![Project](01-AddNewProject.png)  
 
 1. Select the Autofac Container  
 ![Select Autofac](FirstTutorialImages/02-SelectContainer.png)  
