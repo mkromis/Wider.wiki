@@ -18,25 +18,33 @@ At the time of this writing the current version is 2.1.1
 1. Create a new project using the Prism Template Pack.  
 ![Project](01-AddNewProject.png)  
 
-1. Select the Autofac Container  
-![Select Autofac](FirstTutorialImages/02-SelectContainer.png)  
+1. Select the DryIoc Container (DryIoc is the current suggestion for Prism 7+)
+![Select DryIoc](02-SelectContainer.png)  
 
 1. Build to restore any nubet packages.
 
-1. Reference Wider.Core nuget or Wider.Core.Wpf project.
+1. Add references to Wider.Core nuget or Wider.Core.Wpf project. 
 
-1. The initial bootstrapper inherits from AutofacBootstrapper, this needs to be changed to WiderBootstrapper. 
+1. Starting with Prism 7, the main loader is PrismApplication in the App.cs/App.xaml. 
+This will need to be changed to WiderApplication. 
+* The legacy bootstrapper will be there for legacy upgrades. 
+The Bootstrapper will need to be changed to WiderBootstrapper. 
+If creating a new project a show all files will have this in the project folder.
 
-1. Remove all methods within this bootstrapper.  
+1. Remove all methods within this `app.cs`.  
    If you run the application now, you should get just a window with a status bar. This is kind of boring, so we need to add something to it.
 
 1. Create a workspace object that inherits from AbstractWorkspace.  
-   You will need to add a default constructor with IContainer and IEventAggregator.
+   You will need to add a default constructor with `IContainerExtension` and `IEventAggregator`.
 
-1. Register type within bootstrapper, ie. `builder.RegisterType<Workspace>().As<IWorkspace>().SingleInstance();`  
+1. Register type within `app.xaml.cs`.
+   1. override RegisterTypes
+   1. Create a workspace object that inherites from `Wider.Core.Services.AbstractWorkspace`
+   1. After calling base.RegisterTypes(), add a reference to your worksapce. 
+   ie. `containerRegistry.RegisterSingleton<IWorkspace, Workspace>();`.
 
 1. Within the constructor setup command, menu, and toolbar.  
-   `ICommandManager` is used to register `ICommand`.  
+   `ICommandManager` is used to register `ICommand`/`DelegateCommand`.  
    `IMenuService` is used to register `MenuItemViewModel`  
    `IToolbarService` is used for toolbar usage.  
    All of this can be called from the constructor or from a module as needed.
@@ -48,11 +56,11 @@ At the time of this writing the current version is 2.1.1
 1. In this sample we create a menu from the clipboard data. First reset the menu id, and add all formats from the clipboard. When using the menu items with MenuItemViewModel, 
 add a Command property to the menu. This can be called from the command manager, such as the following...  
 ```  
-                item.Add(new MenuItemViewModel(name, ++index, null,
-                    commandManager.GetCommand("UpdateCommand"))
-                {
-                    CommandParameter = name
-                });  
+    item.Add(new MenuItemViewModel(name, ++index, null,
+        commandManager.GetCommand("UpdateCommand"))
+    {
+        CommandParameter = name
+    });  
 ```  
 14. The next thing is to create the visuals, this is in 3 parts.
 * View - Inheritfrom `IContentView` 
@@ -60,16 +68,16 @@ add a Command property to the menu. This can be called from the command manager,
 * Model - Inherit from `ContentModel`, also an abstract class, must be inherited. This contains Properties for bindable view.  
 15. Create a method to create the view and add to `Workspace.Documnets.Add(...);`, for example.
 ```
-            CustomViewModel viewModel = container.Resolve<CustomViewModel>();
-            CustomView view = container.Resolve<CustomView>();
-            CustomModel model = container.Resolve<CustomModel>();
+    CustomViewModel viewModel = container.Resolve<CustomViewModel>();
+    CustomView view = container.Resolve<CustomView>();
+    CustomModel model = container.Resolve<CustomModel>();
 
-            model.Content = data;
-            view.DataContext = model;
+    model.Content = data;
+    view.DataContext = model;
 
-            viewModel.Model = model;
-            viewModel.View = view;
-            viewModel.Title = format;
+    viewModel.Model = model;
+    viewModel.View = view;
+    viewModel.Title = format;
 ``` 
 
 16. To load modules you need override boostrapper method `protected override IModuleCatalog CreateModuleCatalog() => new DirectoryModuleCatalog() { ModulePath = "." };`
