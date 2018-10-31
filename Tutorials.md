@@ -1,1 +1,1 @@
-[First Tutorial](FirstTutorial/FirstTutorial.md)
+[First Tutorial](FirstTutorial)
