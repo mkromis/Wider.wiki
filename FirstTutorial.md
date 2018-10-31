@@ -74,16 +74,16 @@ Change `prism:PrismApplication` to `wider:WiderApplication`.
     menuService.Get("_File").Add(new MenuItemViewModel("E_xit", 199, null, commandManager.GetCommand("Exit")));
     ```
 1. Optionally create toolbar with ToolbarService.Add(...);
-
-1. In this sample we create a menu from the clipboard data. First reset the menu id, and add all formats from the clipboard. When using the menu items with MenuItemViewModel, 
-add a Command property to the menu. This can be called from the command manager, such as the following...  
-    ```  
-    item.Add(new MenuItemViewModel(name, ++index, null,
-        commandManager.GetCommand("UpdateCommand"))
+    ```
+    private void AddToolbar()
     {
-        CommandParameter = name
-    });  
-    ```  
+        IMenuService menuService = _container.Resolve<IMenuService>();
+        IToolbarService toolbarService = _container.Resolve<IToolbarService>();
+
+        toolbarService.Add(new ToolbarViewModel("Standard", 1) { Band = 1, BandIndex = 1 });
+        toolbarService.Get("Standard").Add(menuService.Get("_File").Get("E_xit"));
+    }
+    ```
 1. The next thing is to create the visuals, this is in 3 parts.
     * View - Inheritfrom `IContentView` 
     * ViewModel - Inherit from `ContentViewModel`, this is an abstract class, must be inherited.
