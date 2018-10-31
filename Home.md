@@ -34,8 +34,8 @@ For full details, look at the demo program.
 - Wide also comes with a logger module as a separate assembly which you can use in you application. (Wide.Tools.Logger)
 
 ### Getting Started
- - [Organization](Modules/Organization.md) How the basic files are orginized.
- - [Tutorials](Tutorials/Tutorials.md) Basic windows and concept.
+ - [Organization](Organization.md) How the basic files are orginized.
+ - [Tutorials](Tutorials) Basic windows and concept.
 
 ### Libraries used
 It is built using variety of open source projects:
