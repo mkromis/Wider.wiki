@@ -35,7 +35,7 @@ For full details, look at the demo program.
 
 ### Getting Started
  - [Organization](Modules/Organization.md) How the basic files are orginized.
- - [HelloWorld Tutorial](Tutorials/HelloWorld.md) Basic windows and concept.
+ - [Tutorials](Tutorials/Tutorials.md) Basic windows and concept.
 
 ### Libraries used
 It is built using variety of open source projects:
