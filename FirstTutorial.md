@@ -12,7 +12,7 @@ Prism Template Pack available from [PrismLibrary](http://prismlibrary.github.io/
 [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=BrianLagunas.PrismTemplatePack) 
 or from the `Tools`->`Extensions and Updates` from Visual Studio 2017. 
 At the time of this writing the current version is 2.1.1
-![PreReq]([[PreReqPrismModule.png]])
+![PreReq](00-PreReq.png)
 
 ## Process
 1. Create a new project using the Prism Template Pack.  
