@@ -12,14 +12,14 @@ Prism Template Pack available from [PrismLibrary](http://prismlibrary.github.io/
 [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=BrianLagunas.PrismTemplatePack) 
 or from the `Tools`->`Extensions and Updates` from Visual Studio 2017. 
 At the time of this writing the current version is 2.1.1
-[[![PreReq](FirstTutorial/00-PreReq.png)]]
+![PreReq](FirstTutorial/00-PreReq.png)
 
 ## Process
 1. Create a new project using the Prism Template Pack.  
-![Project](01-AddNewProject.png)  
+![Project](FirstTutorial/01-AddNewProject.png)  
 
 1. Select the DryIoc Container (DryIoc is the current suggestion for Prism 7+)
-![Select DryIoc](02-SelectContainer.png)  
+![Select DryIoc](FirstTutorial/02-SelectContainer.png)  
 
 1. Build to restore any nubet packages.
 
