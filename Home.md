@@ -34,18 +34,18 @@ For full details, look at the demo program.
 - Wide also comes with a logger module as a separate assembly which you can use in you application. (Wide.Tools.Logger)
 
 ### Getting Started
- - [Organization](Organization.md) How the basic files are orginized.
+ - [Organization](Organization) How the basic files are orginized.
  - [Tutorials](Tutorials) Basic windows and concept.
 
 ### Libraries used
 It is built using variety of open source projects:
 
-* [AvalonDock](http://avalondock.codeplex.com) - Used for docking
-* [Prism](http://compositewpf.codeplex.com/) - Used for dependency injection and events
-* [MahApps Metro](https://github.com/MahApps/MahApps.Metro) - Metro look and feel of the window
-* [AvalonEdit](https://github.com/icsharpcode/SharpDevelop/wiki/AvalonEdit) - The generic text editor used in #D
-* [Autofac Container](https://autofac.org/) - The container used for the application
+* [Prism](http://compositewpf.codeplex.com/) - Used for dependency injection and events.
+* [DryIoc Container](https://bitbucket.org/dadhi/dryioc/wiki/Home) - The container used for the application.
 * [Extended WPF toolkit](http://wpftoolkit.codeplex.com/) - Used for settings manager.
+* [Fluent.Ribbon](https://fluentribbon.github.io/) - Used for ribbon interface.
+* [MahApps Metro](https://github.com/MahApps/MahApps.Metro) - Metro look and feel of the window.
+* [AvalonEdit](https://github.com/icsharpcode/SharpDevelop/wiki/AvalonEdit) - The generic text editor used in #D.
 
 In this process of building Wide, I was able to look at various open source projects, learn and most importantly contribute back to the project.
 
