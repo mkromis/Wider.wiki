@@ -46,6 +46,7 @@ It is built using variety of open source projects:
 * [Fluent.Ribbon](https://fluentribbon.github.io/) - Used for ribbon interface.
 * [MahApps Metro](https://github.com/MahApps/MahApps.Metro) - Metro look and feel of the window.
 * [AvalonEdit](https://github.com/icsharpcode/SharpDevelop/wiki/AvalonEdit) - The generic text editor used in #D.
+* [Xceed.Wpf.AvalonDock.Themes.VS2013](https://github.com/4ux-nbIx/AvalonDock.Themes.VS2013/tree/master/Xceed.Wpf.AvalonDock.Themes.VS2013) - Additional themes for AvalonDock
 
 In this process of building Wide, I was able to look at various open source projects, learn and most importantly contribute back to the project.
 
